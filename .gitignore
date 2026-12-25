@@ -2,6 +2,8 @@
 Thumbs.db
 *.log
 node_modules/
+__pycache__/
+*.py[cod]
 
 # Android / Gradle build outputs
 android-tv/.gradle/
