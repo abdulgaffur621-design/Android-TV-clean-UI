@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+def webAssetsDir = layout.buildDirectory.dir("generated/webAssets")
+
+def syncWebAssets = tasks.register("syncWebAssets", Copy) {
+    from(layout.projectDirectory.file("../../index.html"))
+    into(webAssetsDir)
+}
+
+android {
+    namespace 'com.kino.tv'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.kino.tv'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            applicationIdSuffix '.debug'
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(webAssetsDir)
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+preBuild.dependsOn(syncWebAssets)

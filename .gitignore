@@ -2,3 +2,12 @@
 Thumbs.db
 *.log
 node_modules/
+
+# Android / Gradle build outputs
+android-tv/.gradle/
+android-tv/build/
+android-tv/app/build/
+android-tv/local.properties
+android-tv/.idea/
+android-tv/*.iml
+android-tv/dist/
