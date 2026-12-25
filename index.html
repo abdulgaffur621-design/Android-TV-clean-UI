@@ -1752,6 +1752,16 @@
     .ken-burns.is-paused {
       animation-play-state: paused;
     }
+
+    .android-tv-app .remote-dock {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .android-tv-app .player-controls-row {
+        padding-right: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4318,6 +4328,41 @@
           handleGlobalKeyDown({ key: btn.dataset.key, preventDefault() {} });
         });
       });
+
+      // Android TV WebView Bridge
+      if (/KinoAndroidTV/i.test(navigator.userAgent)) {
+        document.documentElement.classList.add('android-tv-app');
+      }
+
+      window.__kinoAndroidTv = {
+        handleBack: () => {
+          if (document.activeElement && document.activeElement.id === 'searchInput') {
+            document.activeElement.blur();
+            jumpToRail();
+            return true;
+          }
+          if (playbackSession || detailItem || railFocusedIndex === null) {
+            handleGlobalKeyDown({ key: 'Escape', preventDefault() {} });
+            return true;
+          }
+          if (activeSection !== 'home') {
+            selectSection('home');
+            return true;
+          }
+          return false;
+        },
+        dispatchKey: (key) => {
+          const typing = document.activeElement && document.activeElement.id === 'searchInput';
+          if (typing && key !== 'Escape' && key !== 'ArrowDown' && key !== 'Enter') {
+            return false;
+          }
+          handleGlobalKeyDown({ key, preventDefault() {} });
+          return true;
+        },
+        openMenu: () => {
+          if (!playbackSession && !detailItem) jumpToRail();
+        },
+      };
 
       // Initial Boot
       renderRail();
